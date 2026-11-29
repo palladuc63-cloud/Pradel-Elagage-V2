@@ -61,7 +61,7 @@ const description = 'Actualités de Pradel Élagage : chantiers, conseils d’é
       }
       listEl.innerHTML = articles.map((a) => `
         <a class="news-card" href="/actualites/?a=${encodeURIComponent(a.slug)}">
-          ${a.imageUrl ? `<div class="news-card-img"><img src="${esc(a.imageUrl)}" alt="" loading="lazy" /></div>` : ''}
+          ${a.imageUrl ? `<div class="news-card-img"><img src="${esc(a.imageUrl)}" alt="${esc(a.title)}" loading="lazy" /></div>` : ''}
           <div class="news-card-body">
             <span class="news-date">${fmtDate(a.publishedAt || a.createdAt)}</span>
             <h2>${esc(a.title)}</h2>
@@ -85,7 +85,7 @@ const description = 'Actualités de Pradel Élagage : chantiers, conseils d’é
       detailBody.innerHTML = `
         <h1>${esc(a.title)}</h1>
         <p class="news-date">${fmtDate(a.publishedAt || a.createdAt)}</p>
-        ${a.imageUrl ? `<div class="news-detail-hero"><img src="${esc(a.imageUrl)}" alt="" /></div>` : ''}
+        ${a.imageUrl ? `<div class="news-detail-hero"><img src="${esc(a.imageUrl)}" alt="${esc(a.title)}" /></div>` : ''}
         <div class="news-content">${a.content || (a.summary ? `<p>${esc(a.summary)}</p>` : '')}</div>`;
     } catch {
       detailBody.innerHTML = '<p class="news-status">Article introuvable. <a href="/actualites/">Retour aux actualités</a></p>';

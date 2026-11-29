@@ -1,0 +1,21 @@
+---
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className = '' } = Astro.props;
+
+const icons: Record<string, string> = {
+  'page-accueil': '/img/IconeAccueil.png',
+  'page-elagage': '/img/IconeElagage.png',
+  'page-bois': '/img/IconeBois.png',
+  'page-tp': '/img/un-camion.webp',
+  'page-contact': '/img/IconeContact.png',
+  arbre: '/img/arbre.png',
+};
+
+const src = icons[name] ?? '/img/LogoTeddyV2.webp';
+---
+
+<img class={className} src={src} alt="" aria-hidden="true" loading="lazy" />

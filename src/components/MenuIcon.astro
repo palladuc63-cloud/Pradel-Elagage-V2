@@ -1,0 +1,24 @@
+---
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+
+const srcByName: Record<string, string> = {
+  'page-accueil': '/img/IconeAccueil.png',
+  'page-elagage': '/img/arbre.png',
+  'page-bois': '/img/IconeBois.png',
+  'page-tp': '/img/un-camion.webp',
+  'page-contact': '/img/IconeContact.png',
+};
+---
+
+{name === 'arbre' ? (
+  <svg class={className} viewBox="0 0 40 62" aria-hidden="true">
+    <path d="M20 0 8 19h7L4 38h10L0 56h16v6h8v-6h16L26 38h10L25 19h7Z" />
+  </svg>
+) : (
+  <img class={className} src={srcByName[name]} alt="" aria-hidden="true" />
+)}

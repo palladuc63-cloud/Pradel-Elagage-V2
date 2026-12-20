@@ -1,85 +1,98 @@
 # Audit SEO hebdomadaire — Pradel Élagage
 
-**Date :** 29/11/2026 · **Slug :** pradel · **Périmètre :** 8 pages indexables (accueil, élagage, bois, travaux TP, contact, mentions légales, politique de confidentialité, 404) + 1 page `noindex` (actualités)
+**Date :** 20 décembre 2026 · **Slug :** pradel · **Périmètre :** site Astro statique (9 pages sources)
 
-## a) Score global : 80/100
+## a) Score global : 82/100
 
-Socle technique toujours sain : métas complètes sur toutes les pages, canonical cohérent (`www`), JSON-LD LocalBusiness, robots conforme, un seul H1 par page, `alt` renseignés ou vidés à juste titre. **Alerte de la semaine : le build était cassé** — `MenuIcon.astro`, importé par le header (menu mobile), n'existait plus dans le dépôt : impossible de générer le site. Composant recréé dans ce lot (voir bas de page). Progressions constatées : liens sociaux placeholder retirés du footer, formulaire de contact désormais fonctionnel (envoi vers l'API). Points de perte inchangés : contenu d'accueil mince, maillage interne faible, pages `noindex` dans le sitemap, chemins d'assets absolus.
+Socle technique solide (canonical, Open Graph, JSON-LD LocalBusiness, sitemap, robots, attributs alt quasi complets, hiérarchie Hn propre). Points perdus surtout sur l'épaisseur éditoriale : accueil très pauvre en texte, aucune page de contenu informationnel indexable, actualités vides et orphelines, et une ressource préchargée en 404 sur toutes les pages.
+
+| Critère | Note | Commentaire |
+|---|---|---|
+| Balises title / meta | 9/10 | Présentes et localisées partout |
+| Structure Hn | 9/10 | H1 unique par page, H2/H3 logiques |
+| Attributs alt | 8/10 | Alts descriptifs ; logos en `alt=""` corrigés |
+| Maillage interne | 6/10 | Pages services non reliées entre elles |
+| Épaisseur du contenu | 6/10 | Accueil ~120 mots ; pas de contenu éditorial indexé |
+| Technique (sitemap, robots, perf) | 8/10 | Fonte préchargée inexistante → 404 systématique |
 
 ## b) Constats par page
 
-### Accueil `/`
-- **Title :** « Élagage, abattage & bois de chauffage à Thiers (63) | Pradel Élagage » — conforme au schéma « mot-clé | marque ».
-- **Meta description :** présente, ~130 car., efficace (services + zone + ancienneté + devis).
-- **Hn :** 1 seul H1 (masqué visuellement, descriptif) ; H2 sur les slides et cartes services. Correct.
-- **Alt images :** tous renseignés et descriptifs (slider + icônes services animées en `role="img"`).
-- **Liens internes :** renvoie vers élagage, bois, TP, contact — aucun lien contextuel dans du texte rédactionnel.
-- **Épaisseur du contenu :** **faible** (~200 mots) — quasi uniquement cartes et slider. Principal point faible du site.
+### `/` — Accueil
+- **Title :** « Élagage, abattage & bois de chauffage à Thiers (63) | Pradel Élagage » — bon, localisé.
+- **Meta description :** présente, ~150 car., avec CTA « Devis gratuit ».
+- **Hn :** H1 en `sr-only` dans le slider (correct) ; titres de slides et cards en H2 — hiérarchie cohérente.
+- **Alt images :** descriptifs sur les 3 slides et les icônes de services (`role="img"` + `aria-label` pour les icônes animées).
+- **Liens internes :** cards vers `/elagage-thiers-forez/`, `/bois-de-chauffage-thiers/`, `/travaux-tp/` + CTA `/contact/` — correct.
+- **Épaisseur :** **faible (~120 mots visibles)** — le contenu tient dans les cards et le slider ; aucun paragraphe de présentation de l'entreprise ni de la zone d'intervention.
+- **À noter :** la section « Abattage » est filtrée des cards alors que c'est un service clé mis en avant dans le title.
 
-### Élagage `/elagage-thiers-forez/`
-- **Title / meta :** optimisés, mots-clés locaux présents.
-- **Hn :** 1 H1 + hiérarchie H2/H3 propre.
-- **Alt :** 11 images, toutes décrites avec mots-clés naturels. Très bien.
-- **Liens internes :** uniquement vers contact — aucun renvoi vers bois ou TP dans le corps de page.
-- **Contenu :** bon (~500 mots, zones desservies et prestations détaillées).
+### `/elagage-thiers-forez/` — Élagage
+- **Title :** « Élagage & abattage à Thiers | Pradel Élagage » — bon.
+- **Meta description :** présente, ~140 car., mention « devis gratuit (63) ».
+- **Hn :** H1 « Élagage & abattage », 4 H2 de sections, H3 par prestation — exemplaire.
+- **Alt images :** tous descriptifs et localisés (6 services + 4 galerie + hero).
+- **Liens internes :** 2 CTA vers `/contact/` ; aucun lien contextuel vers les autres services.
+- **Épaisseur :** la page la plus riche (~450 mots), liste les communes couvertes — bon levier SEO local.
 
-### Bois `/bois-de-chauffage-thiers/`
-- **Title / meta :** optimisés (essences, dimensions, seuil de livraison — différenciant).
-- **Hn :** 1 H1 + H2/H3 cohérents.
-- **Alt :** tous renseignés ; les rondins décoratifs des cartes formats sont dans un conteneur `aria-hidden`. Conforme.
-- **Liens internes :** contact uniquement.
-- **Contenu :** correct (~450 mots), communes de livraison citées.
+### `/bois-de-chauffage-thiers/` — Bois de chauffage
+- **Title :** « Bois de chauffage à Thiers | Pradel Élagage » — bon.
+- **Meta description :** présente, factuelle (essences, dimensions, seuil de livraison).
+- **Hn :** H1 unique, H2 par section, H3 pour les formats — propre.
+- **Alt images :** descriptifs ; les 3 bûches décoratives des cards « formats » en `alt=""` — acceptable (décoratif).
+- **Liens internes :** 3 CTA vers `/contact/` + `tel:` ; pas de lien vers élagage/travaux TP.
+- **Épaisseur :** correcte (~350 mots), informations concrètes (essences, 4 dimensions, communes livrées).
 
-### Travaux TP `/travaux-tp/`
-- **Title / meta :** optimisés (terrassement, défrichage, mini-pelle).
-- **Hn :** 1 H1 + H2/H3 propres.
-- **Alt :** tous renseignés ; l'image décorative de la section « zone » porte bien `alt=""` + `aria-hidden`. Conforme.
-- **Liens internes :** contact uniquement.
-- **Contenu :** correct (~450 mots).
+### `/travaux-tp/` — Travaux TP
+- **Title :** « Travaux TP & terrassement à Thiers | Pradel Élagage » — bon.
+- **Meta description :** présente, liste les prestations.
+- **Hn :** H1 « Travaux TP » — peu explicite seul, mais le title compense ; H2/H3 corrects.
+- **Alt images :** descriptifs ; icônes textuelles (`↧`, `⌁`…) sans alternative textuelle — mineur, ce sont des glyphes décoratifs.
+- **Liens internes :** CTA `/contact/` + `tel:` uniquement.
+- **Épaisseur :** moyenne (~300 mots) ; la liste des communes est un bon signal local.
 
-### Contact `/contact/`
-- **Title / meta :** corrects.
-- **Hn :** 1 H1 ; plusieurs H2 (dont « Votre projet » dans le formulaire) — acceptable.
-- **Alt :** toutes renseignées.
-- **Liens internes :** lien vers politique de confidentialité ; aucun renvoi vers les pages services.
-- **Remarque :** le formulaire envoie désormais réellement vers `/api/public/messages` — friction conversion levée.
+### `/contact/` — Contact
+- **Title :** « Contact et devis — Pradel Élagage à Thiers » — bon.
+- **Meta description :** présente.
+- **Hn :** H1 « Contact & devis », H2 par section — propre.
+- **Alt images :** hero + aside descriptifs.
+- **Liens internes :** lien vers `/politique-confidentialite/` dans le texte RGPD — bien.
+- **Épaisseur :** page fonctionnelle, épaisseur suffisante pour son rôle.
 
-### Actualités `/actualites/` (noindex, hors sitemap)
-- Page JS alimentée par `/api/public/articles`. Title/meta présents, `noindex` assumé, exclue du sitemap — cohérent.
-- **Alt :** les images d'articles étaient vides — **corrigé** : elles reprennent désormais le titre de l'article.
+### `/actualites/` — Actualités
+- **Title/description :** présents mais page marquée `noindex` et **exclue du sitemap** — cohérent tant qu'elle est vide.
+- **Contenu :** rendu 100 % côté client via `/api/public/articles` → invisible pour les robots même sans noindex. Page **orpheline** : absente de la navigation.
+- **Constat :** tant qu'aucun article n'est publié, cette page n'apporte rien ; dès que des articles existent, la rendre statique (SSG) et indexable devient un vrai levier.
 
-### Mentions légales `/mentions-legales/` · Politique `/politique-confidentialite/`
-- **noindex :** oui (correct). Title/meta présents. Rien à signaler hors sitemap (voir ci-dessous).
+### Pages légales (`/mentions-legales/`, `/politique-confidentialite/`)
+- `noindex` volontaire — choix défendable ; leur contenu est de qualité, elles pourraient être indexables sans risque.
+- Titles et descriptions propres.
 
-### 404 `/404.html`
-- **noindex :** oui, exclue du sitemap, texte clair + lien retour accueil. Correct.
+### `/404`
+- `noindex` + exclue du sitemap + `Disallow: /404` dans robots.txt — correct.
+- Title utilisait « Pradel Elagage » sans accent → **corrigé** en « Pradel Élagage ».
 
-### Éléments transverses
-- **Build :** **était cassé** — `src/components/MenuIcon.astro` importé par `Header.astro` (icônes du menu mobile) était absent du dépôt → `astro build` en échec, déploiement impossible. Recréé dans ce lot.
-- **robots.txt :** conforme (URL sitemap avec `www`, cohérent avec les canonicals).
-- **Sitemap :** 404 et actualités bien exclues — **mais les 2 pages `noindex` (mentions légales, politique) y figurent toujours** : incohérence mineure, à filtrer dans `astro.config.mjs`.
-- **Canonical :** présent sur toutes les pages, domaine `www` cohérent.
-- **JSON-LD :** LocalBusiness avec adresse, geo, téléphone, `priceRange` — à enrichir (horaires, `sameAs`, `areaServed` détaillé).
-- **Liens sans texte :** aucun (icônes dans des liens `aria-label` ou accompagnés d'un libellé).
-- **Images cassées :** 3 icônes de navigation pointaient vers des `.webp` inexistants (`IconeAccueil`, `IconeElagage`, `IconeContact` — seuls les `.png` existent) → 404 au survol. **Corrigé** dans ce lot.
-- **Réseaux sociaux :** liens placeholder **retirés** du footer (le champ `site.social` reste dans `src/data/site.js`, inutilisé).
-- **Assets :** plusieurs `url('/img/…')` / `src="/…"` et le marqueur carte (`/favicon.ico`) en absolu — risque si déploiement sous sous-chemin (inchangé).
-- **Composant `InfoCards` :** inutilisé, emploie des `<h1>` par carte — à corriger ou supprimer si réutilisation prévue.
+### Sitemap & robots
+- `robots.txt` : `Allow: /`, `Disallow: /404`, URL du sitemap valide (`sitemap-index.xml`) — bon.
+- `@astrojs/sitemap` filtre 404 et actualites — cohérent avec les `noindex`.
+- **Problème :** `MainLayout.astro` précharge `/fonts/open-sans-latin.woff2` qui **n'existe pas** dans `public/fonts/` → 404 sur chaque page + `--font-body: 'Open Sans'` sans `@font-face` associé → fallback système. Gaspillage de bande passante et signal négatif.
+- **OG image :** logo WebP par défaut — format WebP mal supporté en og:image et visuel peu engageant.
+- **Données mortes :** `site.social` contient des URL génériques (`facebook.com/`, `linkedin.com/`) non utilisées — placeholder à nettoyer.
 
 ## c) Top 5 actions prioritaires
 
-1. **Épaissir la page d'accueil** : ajouter un bloc éditorial (~300-400 mots) — présentation de l'entreprise, zone d'intervention, garanties. Page la plus importante et la plus pauvre en texte.
-2. **Renforcer le maillage interne** : liens contextuels entre les 3 pages services (ex. bois ↔ élagage) et depuis le corps des pages vers les prestations connexes.
-3. **Exclure les pages `noindex` du sitemap** (filter `astro.config.mjs`) pour aligner sitemap et directives robots.
-4. **Harmoniser les chemins d'assets** (CSS `url('/…')`, `src="/…"` en dur, marqueur `/favicon.ico` de `MapSection`) avec `import.meta.env.BASE_URL` pour sécuriser le déploiement sous sous-chemin.
-5. **Enrichir le JSON-LD LocalBusiness** : `openingHours`, `areaServed` détaillé (communes déjà listées dans les pages), `sameAs` dès qu'une page sociale réelle existe — et activer la page Actualités (retirer le `noindex` + la publier dans le sitemap) dès que les articles seront servis.
+1. **Corriger la fonte préchargée en 404** — ajouter `open-sans-latin.woff2` dans `public/fonts/` + son `@font-face`, ou supprimer la ligne `preload` dans `MainLayout.astro` (404 systématique sur tout le site).
+2. **Étoffer la page d'accueil** — passer de ~120 à 400+ mots : paragraphe de présentation de l'entreprise, zone d'intervention (communes), argumentaire confiance. La home est la page la plus importante et la plus pauvre.
+3. **Alimenter et indexer les actualités** — publier de vrais articles et les générer en statique (SSG) plutôt que via fetch client, retirer le `noindex`, ajouter la page au sitemap et à la navigation. Sinon, masquer la page.
+4. **Créer un maillage interne contextuel** — liens « Voir aussi » entre les 3 pages services (élagueur → bois issu de l'abattage ; TP → défrichage avant élagage…) et lien accueil → contact renforcé.
+5. **Corriger les données mortes** — remplacer les URL sociales génériques par les vrais profils (ou retirer `site.social`), et définir une vraie image OG 1200×630 (photo chantier, JPEG).
 
-## d) 3 propositions de contenus
+## d) 3 propositions de contenus pour gagner en référencement
 
-1. **« Chêne, hêtre ou frêne : quel bois de chauffage choisir pour son poêle ? »** — cible les recherches saisonnières d'approvisionnement, nourrit la page bois et met en avant les essences et formats proposés.
-2. **« Un arbre trop proche d'une ligne électrique : qui peut intervenir et comment ? »** — requête à forte intention près de la spécialité de l'entreprise (démontage, proximité des réseaux), faible concurrence locale.
-3. **« Quand élaguer ses arbres dans le Puy-de-Dôme : le calendrier des tailles par saison »** — contenu informationnel récurrent qui capte du trafic toute l'année et renvoie naturellement vers la page élagage.
+1. **« Quand élaguer vos arbres en Auvergne : le calendrier de taille par essence »** — guide saisonnier ciblant les requêtes « quand tailler un arbre », « période élagage » ; positionne l'expertise et génère du trafic informationnel convertible en devis.
+2. **« Abattage et élagage près des lignes électriques : qui intervient, quelles règles ? »** — répond à une inquiétude fréquente en montagne Thiernoise, valorise la spécialité « proximité des réseaux » déjà présente sur la page élagage, excellent pour les requêtes longue traîne locales.
+3. **« Quelle dimension de bûches choisir pour votre poêle ou votre cheminée ? »** — guide pratique (25/33/40/50 cm, stère, essences feuillues) qui cible « prix stère de bois Thiers », « bois de chauffage 33 cm » — requêtes à forte intention d'achat directement liées à l'offre.
 
----
+## Correctifs appliqués (20/12/2026)
 
-*Correctifs appliqués dans ce lot : recréation de `MenuIcon.astro` (build cassé, bloquant tout déploiement) ; remplacement des 3 icônes de navigation inexistantes `.webp` → `.png` (images 404) ; `alt` des images d'articles sur `/actualites/` renseignés avec le titre de l'article. Aucun changement de structure, design ou fonctionnalité.*
+- `src/pages/404.astro` : titre « Pradel Elagage » → « Pradel Élagage » (cohérence de marque).
+- `src/components/Header.astro` : attributs `alt` des deux logos (mobile + desktop) remplis avec « Pradel Élagage » au lieu de `alt=""`.

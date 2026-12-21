@@ -83,7 +83,7 @@ const servicesActive = [boisLink?.href, tpLink?.href].includes(currentPath);
         <div id="services-submenu" class="services-submenu">
           {boisLink && (
             <a href={boisLink.href} aria-current={currentPath === boisLink.href ? 'page' : undefined}>
-              <img class="submenu-icon" src="/img/IconeBois.webp" alt="" />
+              <img class="submenu-icon" src="/img/IconeBois-crop.webp" alt="" />
               <span>Bois de chauffage</span>
             </a>
           )}
@@ -319,6 +319,7 @@ const servicesActive = [boisLink?.href, tpLink?.href].includes(currentPath);
     justify-self: center;
     width: 44px;
     height: 44px;
+    object-fit: contain;
   }
 
   .header.is-compact {

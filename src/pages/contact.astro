@@ -15,14 +15,13 @@ const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${site
     <img src="/img/slider-elagage.webp" alt="Intervention d’élagage dans un grand arbre à Thiers" fetchpriority="high" />
     <div class="hero-overlay"></div>
     <div class="hero-content">
+      <Breadcrumb hero items={[{ label: 'Contact & devis' }]} />
       <p class="eyebrow">Échangeons sur votre projet</p>
       <h1>Contact<br />& devis</h1>
       <p>Élagage, abattage, bois de chauffage ou travaux TP : décrivez votre besoin et choisissez le moyen de contact qui vous convient.</p>
     </div>
     <svg class="hero-curve" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 55c220 65 370-45 600-20s390 75 600 5v60H0Z" filter="url(#grain-overlay)" /></svg>
   </section>
-
-  <Breadcrumb items={[{ label: 'Contact & devis' }]} />
 
   <section class="contact-methods" aria-label="Coordonnées de Pradel Élagage">
     <a href={phoneHref} class="contact-method">

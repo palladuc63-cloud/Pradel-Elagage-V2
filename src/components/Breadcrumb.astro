@@ -2,7 +2,7 @@
 // Fil d'Ariane visible + JSON-LD BreadcrumbList (pages de niveau 2 et 3).
 // items : [{ label, href? }] — le dernier élément est la page courante.
 interface Crumb { label: string; href?: string }
-const { items = [] } = Astro.props as { items: Crumb[] };
+const { items = [], hero = false } = Astro.props as { items: Crumb[]; hero?: boolean };
 const base = (Astro.site ?? new URL('https://www.pradel-elagage.fr')).href.replace(/\/$/, '');
 const crumbs = [{ label: 'Accueil', href: '/' }, ...items];
 const jsonLd = {
@@ -17,7 +17,7 @@ const jsonLd = {
 };
 ---
 
-<div class="seo-breadcrumb-strip">
+<div class:list={['seo-breadcrumb-strip', { 'seo-breadcrumb-hero': hero }]}>
   <nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
     {crumbs.map((c, i) => (
       <>
@@ -58,5 +58,28 @@ const jsonLd = {
     color: var(--signal, #39887b);
     font-size: 1.05em;
     line-height: 1;
+  }
+
+  /* Variante hero : pilule translucide posée sur la photo d'accroche. */
+  .seo-breadcrumb-hero {
+    background: transparent;
+    border-bottom: none;
+  }
+  .seo-breadcrumb-hero .seo-breadcrumb {
+    display: inline-flex;
+    width: auto;
+    margin-bottom: 1.1rem;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    background: rgba(29, 52, 58, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .seo-breadcrumb-hero .seo-breadcrumb a {
+    color: #fff;
+  }
+  .seo-breadcrumb-hero .seo-breadcrumb-sep {
+    color: rgba(255, 255, 255, 0.5);
   }
 </style>

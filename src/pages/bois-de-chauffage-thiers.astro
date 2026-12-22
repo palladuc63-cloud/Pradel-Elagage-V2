@@ -5,13 +5,16 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import SeoFaq from '../components/SeoFaq.astro';
 import SeeAlso from '../components/SeeAlso.astro';
 import { site } from '../data/site.js';
+import { loadBlocks, b, bl } from '../lib/content.js';
+
+const blocks = await loadBlocks();
 
 const title = 'Bois de chauffage à Thiers | Pradel Élagage';
 const description = 'Bois de chauffage 100 % feuillus à Thiers : chêne, hêtre et frêne en 25, 33, 40 ou 50 cm. Livraison dès 5 stères dans la montagne Thiernoise.';
 const phoneHref = `tel:${site.phone.replace(/\s/g, '')}`;
 
 // TODO: à valider par le client — réponses indicatives à faire relire.
-const faq = [
+const faqDefault = [
   {
     q: 'Quelle dimension de bûches choisir ?',
     a: "Cela dépend de votre appareil : 25 cm pour les petits poêles et inserts compacts, 33 cm pour la plupart des foyers fermés, 40 et 50 cm pour les cheminées ouvertes et les grands foyers. En cas de doute, mesurez la profondeur de votre foyer — la bûche doit pouvoir se coucher à plat.",
@@ -29,18 +32,23 @@ const faq = [
     a: "Oui : uniquement des essences feuillues (chêne, hêtre, frêne) suffisamment sèches pour une combustion efficace. Stockez-le néanmoins à l'abri de la pluie et dans un endroit aéré pour conserver son pouvoir calorifique.",
   },
 ];
-const galleryImages = [
+const galleryImagesDefault = [
   { src: '/img/bois-stock.jpg', alt: 'Stock de bois de chauffage à Thiers' },
   { src: '/img/bois-grapin.jpg', alt: 'Préparation du bois de chauffage avec un grappin' },
   { src: '/img/bois-presentation.jpg', alt: 'Bois de chauffage préparé pour la livraison' },
 ];
-const sizes = ['25 cm', '33 cm', '40 cm', '50 cm'];
-const assurances = [
+const sizesDefault = ['25 cm', '33 cm', '40 cm', '50 cm'];
+const assurancesDefault = [
   { value: '100 %', label: 'bois feuillus' },
   { value: '4', label: 'dimensions disponibles' },
   { value: '5 stères', label: 'minimum en livraison' },
   { value: 'Local', label: 'Thiers et alentours' },
 ];
+
+const faq = bl(blocks, 'bois.faq', faqDefault);
+const galleryImages = bl(blocks, 'bois.gallery', galleryImagesDefault);
+const sizes = bl(blocks, 'bois.sizes', sizesDefault).map((x) => x.label ?? x);
+const assurances = bl(blocks, 'bois.assurances', assurancesDefault);
 ---
 
 <MainLayout title={title} description={description}>
@@ -49,9 +57,9 @@ const assurances = [
     <div class="wood-hero-overlay"></div>
     <div class="wood-hero-content">
       <Breadcrumb items={[{ label: 'Bois de chauffage' }]} />
-      <p class="eyebrow">Vente & livraison autour de Thiers</p>
+      <p class="eyebrow">{b(blocks, 'bois.hero.eyebrow', 'Vente & livraison autour de Thiers')}</p>
       <h1>Bois de<br />chauffage</h1>
-      <p class="hero-lead">Un approvisionnement local en bois 100 % feuillus pour profiter d’une chaleur efficace et confortable tout au long de l’hiver.</p>
+      <p class="hero-lead">{b(blocks, 'bois.hero.lead', 'Un approvisionnement local en bois 100 % feuillus pour profiter d’une chaleur efficace et confortable tout au long de l’hiver.')}</p>
       <div class="hero-actions">
         <a class="primary-action" href={phoneHref}>Commander par téléphone</a>
         <a class="secondary-action" href="/contact/">Demander un devis</a>
@@ -66,10 +74,10 @@ const assurances = [
 
   <section class="quality-section">
     <div class="quality-copy">
-      <p class="section-kicker">Une chaleur naturelle</p>
-      <h2>Du bois sélectionné pour votre foyer</h2>
-      <p>Pradel Élagage fournit du bois de chauffage issu exclusivement d’essences feuillues comme le chêne, le hêtre et le frêne. Ces bois denses offrent une combustion régulière et une chaleur durable adaptée aux poêles, inserts et cheminées.</p>
-      <p>Chaque commande est préparée dans la dimension qui correspond à votre appareil. Vous bénéficiez ainsi d’un bois pratique à manipuler, prêt à être stocké et livré directement à votre domicile autour de Thiers.</p>
+      <p class="section-kicker">{b(blocks, 'bois.intro.kicker', 'Une chaleur naturelle')}</p>
+      <h2>{b(blocks, 'bois.intro.title', 'Du bois sélectionné pour votre foyer')}</h2>
+      <p>{b(blocks, 'bois.intro.p1', 'Pradel Élagage fournit du bois de chauffage issu exclusivement d’essences feuillues comme le chêne, le hêtre et le frêne. Ces bois denses offrent une combustion régulière et une chaleur durable adaptée aux poêles, inserts et cheminées.')}</p>
+      <p>{b(blocks, 'bois.intro.p2', 'Chaque commande est préparée dans la dimension qui correspond à votre appareil. Vous bénéficiez ainsi d’un bois pratique à manipuler, prêt à être stocké et livré directement à votre domicile autour de Thiers.')}</p>
       <ul>
         <li>Essences feuillues soigneusement sélectionnées</li>
         <li>Formats adaptés à votre poêle ou insert</li>
@@ -117,8 +125,8 @@ const assurances = [
     <div class="delivery-overlay"></div>
     <div class="delivery-content">
       <p class="section-kicker">Livraison locale</p>
-      <h2>Votre bois directement à domicile</h2>
-      <p>Livraison à partir de 5 stères sur Thiers, Saint-Rémy-sur-Durolle, Courpière, Puy-Guillaume, Celles-sur-Durolle, Chabreloche, La Monnerie-le-Montel et dans la montagne Thiernoise.</p>
+      <h2>{b(blocks, 'bois.delivery.title', 'Votre bois directement à domicile')}</h2>
+      <p>{b(blocks, 'bois.delivery.text', 'Livraison à partir de 5 stères sur Thiers, Saint-Rémy-sur-Durolle, Courpière, Puy-Guillaume, Celles-sur-Durolle, Chabreloche, La Monnerie-le-Montel et dans la montagne Thiernoise.')}</p>
       <div class="hero-actions">
         <a class="primary-action" href={phoneHref}>Appeler le {site.phone}</a>
         <a class="secondary-action" href="/contact/">Vérifier ma zone</a>
@@ -136,7 +144,7 @@ const assurances = [
   ]} />
 
   <section class="final-cta">
-    <div><p class="section-kicker">Préparez votre hiver</p><h2>Besoin de bois de chauffage à Thiers ?</h2><p>Indiquez la dimension, la quantité souhaitée et votre commune pour obtenir une réponse adaptée.</p></div>
+    <div><p class="section-kicker">{b(blocks, 'bois.cta.kicker', 'Préparez votre hiver')}</p><h2>{b(blocks, 'bois.cta.title', 'Besoin de bois de chauffage à Thiers ?')}</h2><p>{b(blocks, 'bois.cta.text', 'Indiquez la dimension, la quantité souhaitée et votre commune pour obtenir une réponse adaptée.')}</p></div>
     <div class="final-actions"><a class="primary-action" href={phoneHref}>Téléphoner</a><a class="outline-action" href="/contact/">Envoyer une demande</a></div>
   </section>
 </MainLayout>

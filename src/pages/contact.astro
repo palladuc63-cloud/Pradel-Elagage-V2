@@ -2,6 +2,9 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import { site } from '../data/site.js';
+import { loadBlocks, b } from '../lib/content.js';
+
+const blocks = await loadBlocks();
 
 const title = 'Contact et devis — Pradel Élagage à Thiers';
 const description = 'Contactez Pradel Élagage à Thiers pour vos projets d’élagage, abattage, bois de chauffage ou travaux TP. Téléphone, email, adresse et demande de devis.';
@@ -16,9 +19,9 @@ const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${site
     <div class="hero-overlay"></div>
     <div class="hero-content">
       <Breadcrumb items={[{ label: 'Contact & devis' }]} />
-      <p class="eyebrow">Échangeons sur votre projet</p>
+      <p class="eyebrow">{b(blocks, 'contact.hero.eyebrow', 'Échangeons sur votre projet')}</p>
       <h1>Contact<br />& devis</h1>
-      <p>Élagage, abattage, bois de chauffage ou travaux TP : décrivez votre besoin et choisissez le moyen de contact qui vous convient.</p>
+      <p>{b(blocks, 'contact.hero.lead', 'Élagage, abattage, bois de chauffage ou travaux TP : décrivez votre besoin et choisissez le moyen de contact qui vous convient.')}</p>
     </div>
     <svg class="hero-curve" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 55c220 65 370-45 600-20s390 75 600 5v60H0Z" filter="url(#grain-overlay)" /></svg>
   </section>

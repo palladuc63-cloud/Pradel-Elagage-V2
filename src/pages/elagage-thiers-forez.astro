@@ -5,13 +5,16 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import SeoFaq from '../components/SeoFaq.astro';
 import SeeAlso from '../components/SeeAlso.astro';
 import { site } from '../data/site.js';
+import { loadBlocks, b, bl } from '../lib/content.js';
+
+const blocks = await loadBlocks();
 
 const title = 'Élagage & abattage à Thiers | Pradel Élagage';
 const description = 'Élagueur à Thiers depuis 15 ans : élagage, abattage, débroussaillage, broyage de branches et dessouchage. Devis gratuit (63).';
 const phoneHref = `tel:${site.phone.replace(/\s/g, '')}`;
 
 // TODO: à valider par le client — réponses indicatives à faire relire.
-const faq = [
+const faqDefault = [
   {
     q: 'Quelle est la meilleure période pour élaguer un arbre ?',
     a: "Pour la plupart des essences, la fin de l'hiver et le début du printemps, hors période de gel, sont favorables : l'arbre cicatrise vite à la reprise de la sève. La taille est néanmoins possible toute l'année selon l'objectif — sécurisation, éclaircie, réduction du volume. Chaque situation est évaluée sur place avant d'intervenir.",
@@ -38,14 +41,14 @@ const faq = [
   },
 ];
 
-const galleryImages = [
+const galleryImagesDefault = [
   { src: '/img/elagage-arbre-vichy.jpg', alt: 'Élagage d’un grand arbre près de Thiers' },
   { src: '/img/elagage-difficile.jpg', alt: 'Intervention d’élagage difficile en hauteur' },
   { src: '/img/elagage-haie-avant-apres.webp', alt: 'Haie avant et après une taille professionnelle' },
   { src: '/img/elagage-demontage-nacelle.jpg', alt: 'Démontage sécurisé d’un arbre avec une nacelle' },
 ];
 
-const services = [
+const servicesDefault = [
   {
     image: '/img/elagage-difficile-card.webp',
     alt: 'Élagueur en intervention difficile',
@@ -108,12 +111,17 @@ const services = [
   },
 ];
 
-const assurances = [
+const assurancesDefault = [
   { value: '15+', label: 'années d’expérience' },
   { value: '50 km', label: 'autour de Thiers' },
   { value: '100%', label: 'devis gratuit' },
   { value: 'Pro', label: 'matériel spécialisé' },
 ];
+
+const faq = bl(blocks, 'elagage.faq', faqDefault);
+const galleryImages = bl(blocks, 'elagage.gallery', galleryImagesDefault);
+const services = bl(blocks, 'elagage.services', servicesDefault);
+const assurances = bl(blocks, 'elagage.assurances', assurancesDefault);
 ---
 
 <MainLayout title={title} description={description}>
@@ -122,9 +130,10 @@ const assurances = [
     <div class="tree-hero-overlay"></div>
     <div class="tree-hero-content">
       <Breadcrumb items={[{ label: 'Élagage & abattage' }]} />
-      <p class="eyebrow">Élagueur professionnel à Thiers</p>
+      {/* eslint-disable-next-line */}
+      <p class="eyebrow">{b(blocks, 'elagage.hero.eyebrow', 'Élagueur professionnel à Thiers')}</p>
       <h1>Élagage<br />& abattage</h1>
-      <p class="hero-lead">Depuis plus de 15 ans, Pradel Élagage prend soin de vos arbres et sécurise vos extérieurs dans la montagne Thiernoise et le Forez.</p>
+      <p class="hero-lead">{b(blocks, 'elagage.hero.lead', 'Depuis plus de 15 ans, Pradel Élagage prend soin de vos arbres et sécurise vos extérieurs dans la montagne Thiernoise et le Forez.')}</p>
       <div class="hero-actions">
         <a class="primary-action" href="/contact/">Demander un devis</a>
         <a class="secondary-action" href={phoneHref}>Appeler le {site.phone}</a>
@@ -208,9 +217,9 @@ const assurances = [
 
   <section class="final-cta">
     <div>
-      <p class="section-kicker">Parlons de vos arbres</p>
-      <h2>Besoin d’un élagueur à Thiers ?</h2>
-      <p>Décrivez votre projet et obtenez une première réponse adaptée à votre terrain. Le devis est gratuit.</p>
+      <p class="section-kicker">{b(blocks, 'elagage.cta.kicker', 'Parlons de vos arbres')}</p>
+      <h2>{b(blocks, 'elagage.cta.title', 'Besoin d’un élagueur à Thiers ?')}</h2>
+      <p>{b(blocks, 'elagage.cta.text', 'Décrivez votre projet et obtenez une première réponse adaptée à votre terrain. Le devis est gratuit.')}</p>
     </div>
     <div class="final-actions">
       <a class="primary-action" href="/contact/">Demander mon devis</a>

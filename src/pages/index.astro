@@ -7,16 +7,19 @@ import ServiceCard from '../components/ServiceCard.astro';
 import ChainsawIcon from '../components/icons/ChainsawIcon.astro';
 import WoodIcon from '../components/icons/WoodIcon.astro';
 import MiniPelleIcon from '../components/icons/MiniPelleIcon.astro';
-import { homeServices } from '../data/site.js';
+import { homeServices, homeSlides } from '../data/site.js';
+import { loadBlocks, loadPublic, bl, mapSlides } from '../lib/content.js';
 
-const featuredServices = homeServices.filter((service) => service.title !== 'ABATTAGE');
+const [blocks, pub] = await Promise.all([loadBlocks(), loadPublic()]);
+const featuredServices = bl(blocks, 'home.services', homeServices).filter((service) => service.title !== 'ABATTAGE');
+const slides = mapSlides(pub.slides, pub.settings, homeSlides);
 
 const title = 'Élagage, abattage & bois de chauffage à Thiers (63) | Pradel Élagage';
 const description = "Élagage, abattage, bois de chauffage et travaux TP à Thiers et en montagne Thiernoise. 15 ans d'expérience. Devis gratuit.";
 ---
 
 <MainLayout title={title} description={description}>
-  <Slider />
+  <Slider slides={slides} />
 
   {/* Séparateur chaîne des Puys */}
   <PuySeparator />

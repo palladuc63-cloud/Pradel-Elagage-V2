@@ -1,12 +1,13 @@
 ---
 import { homeSlides } from '../data/site.js';
+const { slides = homeSlides } = Astro.props;
 ---
 
 <section class="hero-slider" aria-label="Activités de Pradel Élagage">
   <h1 class="sr-only">Pradel Élagage — élagage, abattage, bois de chauffage et travaux TP à Thiers</h1>
   <div class="hero-swiper swiper">
     <div class="swiper-wrapper">
-      {homeSlides.map((slide, index) => (
+      {slides.map((slide, index) => (
         <article class={`swiper-slide hero-slide hero-slide-${index + 1}`}>
           <img
             class="hero-image"

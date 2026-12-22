@@ -4,13 +4,16 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import SeoFaq from '../components/SeoFaq.astro';
 import SeeAlso from '../components/SeeAlso.astro';
 import { site } from '../data/site.js';
+import { loadBlocks, b, bl } from '../lib/content.js';
+
+const blocks = await loadBlocks();
 
 const title = 'Travaux TP & terrassement à Thiers | Pradel Élagage';
 const description = "Travaux TP à Thiers : petit terrassement, création d'accès, nettoyage de terrain et petite démolition à la mini-pelle de 3 tonnes. Devis gratuit.";
 const phoneHref = `tel:${site.phone.replace(/\s/g, '')}`;
 
 // TODO: à valider par le client — réponses indicatives à faire relire.
-const faq = [
+const faqDefault = [
   {
     q: 'Quels travaux de terrassement réalisez-vous ?',
     a: "Petits travaux de terrassement (décaissement, préparation de terrain avant construction ou aménagement), création d'accès, nettoyage de terrain, petite démolition et évacuation des matériaux — à la mini-pelle de 3 tonnes équipée d'un grappin.",
@@ -32,13 +35,13 @@ const faq = [
     a: "Selon le chantier, les matériaux sont réutilisés sur place (remblaiement) ou chargés et évacués proprement. Cela fait l'objet d'une ligne du devis.",
   },
 ];
-const assurances = [
+const assurancesDefault = [
   { value: 'Local', label: 'autour de Thiers' },
   { value: 'Précis', label: 'travail à la mini-pelle' },
   { value: 'Complet', label: 'préparation et nettoyage' },
   { value: 'Gratuit', label: 'devis sur place' },
 ];
-const services = [
+const servicesDefault = [
   { icon: '↧', title: 'Petits travaux de terrassement', text: 'Décaissement, excavation et préparation du sol avant vos travaux de construction ou d’aménagement extérieur.' },
   { icon: '⌂', title: 'Petite démolition', text: 'Démolition de petits ouvrages : cabanons, murets, dallages, annexes et dépendances à déposer proprement.' },
   { icon: '⇢', title: 'Création d’accès', text: 'Préparation de chemins, passages et accès de chantier pour faciliter la circulation sur votre propriété.' },
@@ -46,11 +49,22 @@ const services = [
   { icon: '⚙', title: 'Mini-pelle 3 t + grappin', text: 'Chargement, tri, arrachage et manutention précise grâce à une mini-pelle de 3 tonnes équipée d’un grappin.' },
   { icon: '♻', title: 'Évacuation', text: 'Chargement et évacuation propre des matériaux, terres ou déchets végétaux issus de l’intervention.' },
 ];
-const steps = [
+const stepsDefault = [
   { number: '01', title: 'Étude du terrain', text: 'Échange sur votre projet, visite des accès et repérage des contraintes techniques.' },
   { number: '02', title: 'Préparation du chantier', text: 'Choix de la méthode, organisation des mouvements de terre et sécurisation de la zone.' },
   { number: '03', title: 'Réalisation propre', text: 'Travaux précis, finitions soignées et évacuation selon les besoins convenus.' },
 ];
+
+const faq = bl(blocks, 'tp.faq', faqDefault);
+const assurances = bl(blocks, 'tp.assurances', assurancesDefault);
+const services = bl(blocks, 'tp.services', servicesDefault);
+const steps = bl(blocks, 'tp.steps', stepsDefault);
+const machineBullets = bl(blocks, 'tp.machine.bullets', [
+  { text: 'Accès aux espaces contraints' },
+  { text: 'Travail précis près des constructions' },
+  { text: 'Grappin pour le chargement et la manutention' },
+  { text: 'Chantier organisé et finitions soignées' },
+]);
 ---
 
 <MainLayout title={title} description={description}>
@@ -59,9 +73,9 @@ const steps = [
     <div class="tp-hero-overlay"></div>
     <div class="tp-hero-content">
       <Breadcrumb items={[{ label: 'Travaux TP' }]} />
-      <p class="eyebrow">Terrassement & mini-pelle à Thiers</p>
+      <p class="eyebrow">{b(blocks, 'tp.hero.eyebrow', 'Terrassement & mini-pelle à Thiers')}</p>
       <h1>Travaux<br />TP</h1>
-      <p class="hero-lead">Une intervention précise à la mini-pelle pour préparer, nettoyer et transformer votre terrain dans la montagne Thiernoise et le Forez.</p>
+      <p class="hero-lead">{b(blocks, 'tp.hero.lead', 'Une intervention précise à la mini-pelle pour préparer, nettoyer et transformer votre terrain dans la montagne Thiernoise et le Forez.')}</p>
       <div class="hero-actions"><a class="primary-action" href="/contact/">Demander un devis</a><a class="secondary-action" href={phoneHref}>Appeler le {site.phone}</a></div>
     </div>
     <svg class="hero-curve" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 55c220 65 370-45 600-20s390 75 600 5v60H0Z" filter="url(#grain-overlay)" /></svg>
@@ -77,11 +91,11 @@ const steps = [
       <img src="/svg/mini-pelle.svg" alt="Mini-pelle utilisée pour les travaux TP" />
     </div>
     <div class="machine-copy">
-      <p class="section-kicker">Du matériel adapté</p>
-      <h2>La précision d’une mini-pelle de 3 tonnes sur votre terrain</h2>
-      <p>Compacte et maniable, notre mini-pelle de 3 tonnes équipée d’un grappin permet d’intervenir avec précision dans les jardins, les accès étroits et les espaces proches des bâtiments. Elle limite l’emprise du chantier tout en apportant la puissance nécessaire au terrassement, au chargement et à la démolition légère.</p>
-      <p>Chaque intervention commence par l’analyse du terrain, des accès et du résultat attendu. Cette préparation permet de travailler efficacement et de préserver autant que possible les zones qui ne sont pas concernées par les travaux.</p>
-      <ul><li>Accès aux espaces contraints</li><li>Travail précis près des constructions</li><li>Grappin pour le chargement et la manutention</li><li>Chantier organisé et finitions soignées</li></ul>
+      <p class="section-kicker">{b(blocks, 'tp.machine.kicker', 'Du matériel adapté')}</p>
+      <h2>{b(blocks, 'tp.machine.title', 'La précision d’une mini-pelle de 3 tonnes sur votre terrain')}</h2>
+      <p>{b(blocks, 'tp.machine.p1', 'Compacte et maniable, notre mini-pelle de 3 tonnes équipée d’un grappin permet d’intervenir avec précision dans les jardins, les accès étroits et les espaces proches des bâtiments. Elle limite l’emprise du chantier tout en apportant la puissance nécessaire au terrassement, au chargement et à la démolition légère.')}</p>
+      <p>{b(blocks, 'tp.machine.p2', 'Chaque intervention commence par l’analyse du terrain, des accès et du résultat attendu. Cette préparation permet de travailler efficacement et de préserver autant que possible les zones qui ne sont pas concernées par les travaux.')}</p>
+      <ul>{machineBullets.map((i) => <li>{i.text}</li>)}</ul>
     </div>
   </section>
 
@@ -117,7 +131,7 @@ const steps = [
   ]} />
 
   <section class="final-cta">
-    <div><p class="section-kicker">Préparons votre terrain</p><h2>Un projet de terrassement à Thiers ?</h2><p>Expliquez votre besoin et convenons d’une visite pour évaluer les accès, les volumes et les contraintes du chantier.</p></div>
+    <div><p class="section-kicker">{b(blocks, 'tp.cta.kicker', 'Préparons votre terrain')}</p><h2>{b(blocks, 'tp.cta.title', 'Un projet de terrassement à Thiers ?')}</h2><p>{b(blocks, 'tp.cta.text', 'Expliquez votre besoin et convenons d’une visite pour évaluer les accès, les volumes et les contraintes du chantier.')}</p></div>
     <div class="final-actions"><a class="primary-action" href="/contact/">Obtenir un devis</a><a class="outline-action" href={phoneHref}>{site.phone}</a></div>
   </section>
 </MainLayout>

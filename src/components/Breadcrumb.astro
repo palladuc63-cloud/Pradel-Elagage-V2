@@ -1,8 +1,10 @@
 ---
-// Fil d'Ariane visible + JSON-LD BreadcrumbList (pages de niveau 2 et 3).
+// JSON-LD BreadcrumbList (SEO) + fil d'Ariane rendu en accessible-only
+// (masqué visuellement, lisible par les lecteurs d'écran) pour garder
+// le contenu aligné avec les données structurées.
 // items : [{ label, href? }] — le dernier élément est la page courante.
 interface Crumb { label: string; href?: string }
-const { items = [], hero = false } = Astro.props as { items: Crumb[]; hero?: boolean };
+const { items = [] } = Astro.props as { items: Crumb[] };
 const base = (Astro.site ?? new URL('https://www.pradel-elagage.fr')).href.replace(/\/$/, '');
 const crumbs = [{ label: 'Accueil', href: '/' }, ...items];
 const jsonLd = {
@@ -17,69 +19,29 @@ const jsonLd = {
 };
 ---
 
-<div class:list={['seo-breadcrumb-strip', { 'seo-breadcrumb-hero': hero }]}>
-  <nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
-    {crumbs.map((c, i) => (
-      <>
-        {i > 0 && <span class="seo-breadcrumb-sep" aria-hidden="true">›</span>}
-        {c.href && i < crumbs.length - 1
-          ? <a href={c.href}>{c.label}</a>
-          : <span aria-current="page">{c.label}</span>}
-      </>
-    ))}
-  </nav>
-</div>
+<nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
+  {crumbs.map((c, i) => (
+    <>
+      {i > 0 && <span aria-hidden="true">›</span>}
+      {c.href && i < crumbs.length - 1
+        ? <a href={c.href}>{c.label}</a>
+        : <span aria-current="page">{c.label}</span>}
+    </>
+  ))}
+</nav>
 <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
 <style>
-  .seo-breadcrumb-strip {
-    background: var(--signal-soft, #d9ebe8);
-    border-bottom: 1px solid rgba(29, 52, 58, 0.08);
-  }
+  /* Masqué visuellement, reste accessible (a11y) et visible dans le DOM. */
   .seo-breadcrumb {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.55rem;
-    width: min(1240px, 92vw);
-    margin: 0 auto;
-    padding: 0.65rem 0;
-    color: var(--basalt, #1d343a);
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-  }
-  .seo-breadcrumb a {
-    color: var(--signal-dark, #2c6b61);
-    text-decoration: none;
-  }
-  .seo-breadcrumb a:hover { text-decoration: underline; }
-  .seo-breadcrumb-sep {
-    color: var(--signal, #39887b);
-    font-size: 1.05em;
-    line-height: 1;
-  }
-
-  /* Variante hero : pilule translucide posée sur la photo d'accroche. */
-  .seo-breadcrumb-hero {
-    background: transparent;
-    border-bottom: none;
-  }
-  .seo-breadcrumb-hero .seo-breadcrumb {
-    display: inline-flex;
-    width: auto;
-    margin-bottom: 1.1rem;
-    padding: 0.45rem 1rem;
-    border-radius: 999px;
-    background: rgba(29, 52, 58, 0.55);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    color: rgba(255, 255, 255, 0.85);
-  }
-  .seo-breadcrumb-hero .seo-breadcrumb a {
-    color: #fff;
-  }
-  .seo-breadcrumb-hero .seo-breadcrumb-sep {
-    color: rgba(255, 255, 255, 0.5);
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
 </style>

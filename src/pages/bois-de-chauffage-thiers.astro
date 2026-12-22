@@ -1,11 +1,34 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import Carousel from '../components/Carousel.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SeoFaq from '../components/SeoFaq.astro';
+import SeeAlso from '../components/SeeAlso.astro';
 import { site } from '../data/site.js';
 
 const title = 'Bois de chauffage à Thiers | Pradel Élagage';
 const description = 'Bois de chauffage 100 % feuillus à Thiers : chêne, hêtre et frêne en 25, 33, 40 ou 50 cm. Livraison dès 5 stères dans la montagne Thiernoise.';
 const phoneHref = `tel:${site.phone.replace(/\s/g, '')}`;
+
+// TODO: à valider par le client — réponses indicatives à faire relire.
+const faq = [
+  {
+    q: 'Quelle dimension de bûches choisir ?',
+    a: "Cela dépend de votre appareil : 25 cm pour les petits poêles et inserts compacts, 33 cm pour la plupart des foyers fermés, 40 et 50 cm pour les cheminées ouvertes et les grands foyers. En cas de doute, mesurez la profondeur de votre foyer — la bûche doit pouvoir se coucher à plat.",
+  },
+  {
+    q: 'Quelle quantité de bois prévoir pour l’hiver ?',
+    a: "Pour un chauffage d'appoint en maison bien isolée, comptez environ 4 à 6 stères par saison ; davantage si le bois est un chauffage principal. Mieux vaut commander en fin d'été pour garantir un bois bien sec.",
+  },
+  {
+    q: 'Livrez-vous dans ma commune ?',
+    a: "La livraison est assurée à partir de 5 stères sur Thiers, Saint-Rémy-sur-Durolle, Courpière, Puy-Guillaume, Celles-sur-Durolle, Chabreloche, La Monnerie-le-Montel et la montagne Thiernoise. Hors de cette zone, contactez-nous pour vérifier la faisabilité.",
+  },
+  {
+    q: 'Le bois est-il prêt à brûler ?',
+    a: "Oui : uniquement des essences feuillues (chêne, hêtre, frêne) suffisamment sèches pour une combustion efficace. Stockez-le néanmoins à l'abri de la pluie et dans un endroit aéré pour conserver son pouvoir calorifique.",
+  },
+];
 const galleryImages = [
   { src: '/img/bois-stock.jpg', alt: 'Stock de bois de chauffage à Thiers' },
   { src: '/img/bois-grapin.jpg', alt: 'Préparation du bois de chauffage avec un grappin' },
@@ -21,6 +44,7 @@ const assurances = [
 ---
 
 <MainLayout title={title} description={description}>
+  <Breadcrumb items={[{ label: 'Bois de chauffage' }]} />
   <section class="wood-hero">
     <img src="/img/bois-hero.webp" alt="Bois de chauffage préparé à Thiers" fetchpriority="high" />
     <div class="wood-hero-overlay"></div>
@@ -101,6 +125,15 @@ const assurances = [
       </div>
     </div>
   </section>
+
+  <SeoFaq items={faq} />
+  <SeeAlso links={[
+    { href: '/zones/', label: 'communes de livraison' },
+    { href: '/realisations/', label: 'réalisations' },
+    { href: '/elagage-thiers-forez/', label: 'élagage et abattage à Thiers' },
+    { href: '/travaux-tp/', label: 'travaux TP' },
+    { href: '/contact/', label: 'contact et devis gratuit' },
+  ]} />
 
   <section class="final-cta">
     <div><p class="section-kicker">Préparez votre hiver</p><h2>Besoin de bois de chauffage à Thiers ?</h2><p>Indiquez la dimension, la quantité souhaitée et votre commune pour obtenir une réponse adaptée.</p></div>

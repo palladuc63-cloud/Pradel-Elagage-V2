@@ -1,11 +1,38 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import Carousel from '../components/Carousel.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SeoFaq from '../components/SeoFaq.astro';
+import SeeAlso from '../components/SeeAlso.astro';
 import { site } from '../data/site.js';
 
 const title = 'Élagage & abattage à Thiers | Pradel Élagage';
 const description = 'Élagueur à Thiers depuis 15 ans : élagage raisonné, taille, abattage sécurisé et démontage près des lignes. Devis gratuit (63).';
 const phoneHref = `tel:${site.phone.replace(/\s/g, '')}`;
+
+// TODO: à valider par le client — réponses indicatives à faire relire.
+const faq = [
+  {
+    q: 'Quelle est la meilleure période pour élaguer un arbre ?',
+    a: "Pour la plupart des essences, la fin de l'hiver et le début du printemps, hors période de gel, sont favorables : l'arbre cicatrise vite à la reprise de la sève. La taille est néanmoins possible toute l'année selon l'objectif — sécurisation, éclaircie, réduction du volume. Chaque situation est évaluée sur place avant d'intervenir.",
+  },
+  {
+    q: "Combien coûte l'abattage d'un arbre ?",
+    a: "Le tarif dépend de la hauteur, de l'environnement immédiat (maisons, lignes, accès) et de la technique requise — abattage direct ou démontage à la nacelle. Après une visite gratuite sur place, un devis détaillé vous est remis avant toute intervention.",
+  },
+  {
+    q: 'Faut-il une autorisation pour abattre un arbre ?',
+    a: "En règle générale, aucune autorisation n'est requise pour un arbre sur terrain privé, sauf si votre commune applique un règlement spécifique (espaces boisés classés, secteurs protégés). Il est conseillé de se renseigner en mairie ; nous pouvons vous orienter lors de la visite.",
+  },
+  {
+    q: 'Intervenez-vous en urgence après une tempête ?',
+    a: "Oui : pour un arbre couché, une branche menaçante ou un dégât après tempête, nous sécurisons le site en priorité puis planifions l'enlèvement complet. Appelez le 06 75 96 13 03.",
+  },
+  {
+    q: 'Que faites-vous des branches et du bois coupés ?',
+    a: "Les branches sont broyées ou évacuées par camion-benne, et le bois peut être valorisé en bois de chauffage si vous souhaitez le conserver. Le chantier est toujours laissé propre.",
+  },
+];
 
 const galleryImages = [
   { src: '/img/elagage-arbre-vichy.jpg', alt: 'Élagage d’un grand arbre près de Thiers' },
@@ -62,6 +89,7 @@ const assurances = [
 ---
 
 <MainLayout title={title} description={description}>
+  <Breadcrumb items={[{ label: 'Élagage & abattage' }]} />
   <section class="tree-hero">
     <img src="/img/elagage-hero.jpg" alt="Élagage et abattage professionnel à Thiers" fetchpriority="high" />
     <div class="tree-hero-overlay"></div>
@@ -134,10 +162,19 @@ const assurances = [
     <div class="area-content">
       <p class="section-kicker">Un artisan proche de chez vous</p>
       <h2>Élagage dans la montagne Thiernoise et le Forez</h2>
-      <p>Basé à Thiers, j’interviens dans un rayon d’environ 50 km : Saint-Rémy-sur-Durolle, Courpière, Puy-Guillaume, Noirétable, Vollore-Ville, Celles-sur-Durolle, Chabreloche, Viscomtat, La Monnerie-le-Montel et les communes voisines du Puy-de-Dôme et du Forez.</p>
+      <p>Basé à Lombard, à deux pas du centre de Thiers — la capitale de la coutellerie — j’interviens dans un rayon d’environ 50 km : Saint-Rémy-sur-Durolle, Courpière, Puy-Guillaume, Noirétable, Vollore-Ville, Celles-sur-Durolle, Chabreloche, Viscomtat, La Monnerie-le-Montel et les communes voisines du Puy-de-Dôme et du Forez.</p>
       <p>Vous avez un doute sur la sécurité d’un arbre, des branches proches d’une toiture ou un chantier difficile d’accès ? Une visite permet d’évaluer la solution la plus sûre.</p>
     </div>
   </section>
+
+  <SeoFaq items={faq} />
+  <SeeAlso links={[
+    { href: '/zones/', label: 'zones d’intervention' },
+    { href: '/realisations/', label: 'réalisations d’élagage et d’abattage' },
+    { href: '/bois-de-chauffage-thiers/', label: 'livraison de bois de chauffage' },
+    { href: '/travaux-tp/', label: 'travaux TP et terrassement' },
+    { href: '/contact/', label: 'contact et devis gratuit' },
+  ]} />
 
   <section class="final-cta">
     <div>

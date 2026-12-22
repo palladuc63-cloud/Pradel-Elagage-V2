@@ -6,9 +6,9 @@
 */
 
 export const site = {
-  name: 'Pradel Elagage',
-  url: 'https://pradel-elagage.fr',
-  description: 'Pradel Elagage — élagage, abattage, bois de chauffage et travaux TP à Thiers (63300) et dans la montagne Thiernoise.',
+  name: 'Pradel Élagage',
+  url: 'https://www.pradel-elagage.fr',
+  description: 'Pradel Élagage — élagage, abattage, bois de chauffage et travaux TP à Thiers (63300) et dans la montagne Thiernoise.',
   themeColor: '#39887B',
   email: 'pradel.teddy@orange.fr',
   phone: '06 75 96 13 03',

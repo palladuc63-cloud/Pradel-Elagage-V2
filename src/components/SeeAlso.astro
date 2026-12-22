@@ -1,0 +1,39 @@
+---
+// Maillage interne descriptif : liens vers zones, réalisations, autres
+// services et contact — renforce les pages piliers du site.
+// links : [{ href, label, title? }]
+interface SeeAlsoLink { href: string; label: string; title?: string }
+const { links = [], title = 'Découvrez aussi' } = Astro.props as { links: SeeAlsoLink[]; title?: string };
+---
+
+<nav class="see-also" aria-label={title}>
+  <span class="see-also-title">{title}&nbsp;:</span>
+  {links.map((l, i) => (
+    <>
+      {i > 0 && <span class="see-also-sep" aria-hidden="true">·</span>}
+      <a href={l.href} title={l.title ?? l.label}>{l.label}</a>
+    </>
+  ))}
+</nav>
+
+<style>
+  .see-also {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    width: min(880px, 92vw);
+    margin: 0 auto;
+    padding: 0 0 4rem;
+    font-size: 0.95rem;
+  }
+  .see-also-title { color: #5b6b6e; font-weight: 600; }
+  .see-also a {
+    color: var(--colorVar2);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid rgba(57, 136, 123, 0.35);
+  }
+  .see-also a:hover { border-bottom-color: var(--colorVar2); }
+  .see-also-sep { color: #a9b8b5; }
+</style>

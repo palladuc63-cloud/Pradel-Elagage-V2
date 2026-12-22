@@ -1,0 +1,52 @@
+---
+// Fil d'Ariane visible + JSON-LD BreadcrumbList (pages de niveau 2 et 3).
+// items : [{ label, href? }] — le dernier élément est la page courante.
+interface Crumb { label: string; href?: string }
+const { items = [] } = Astro.props as { items: Crumb[] };
+const base = (Astro.site ?? new URL('https://www.pradel-elagage.fr')).href.replace(/\/$/, '');
+const crumbs = [{ label: 'Accueil', href: '/' }, ...items];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    item: c.href ? `${base}${c.href}` : `${base}${Astro.url.pathname}`,
+  })),
+};
+---
+
+<nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
+  {crumbs.map((c, i) => (
+    <>
+      {i > 0 && <span class="seo-breadcrumb-sep" aria-hidden="true">/</span>}
+      {c.href && i < crumbs.length - 1
+        ? <a href={c.href}>{c.label}</a>
+        : <span aria-current="page">{c.label}</span>}
+    </>
+  ))}
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+<style>
+  .seo-breadcrumb {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    width: min(1240px, 92vw);
+    margin: 0 auto;
+    padding: 0.9rem 0 0.4rem;
+    color: #5b6b6e;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .seo-breadcrumb a {
+    color: var(--colorVar2);
+    text-decoration: none;
+  }
+  .seo-breadcrumb a:hover { text-decoration: underline; }
+  .seo-breadcrumb-sep { color: #a9b8b5; }
+</style>

@@ -1,10 +1,33 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SeoFaq from '../components/SeoFaq.astro';
+import SeeAlso from '../components/SeeAlso.astro';
 import { site } from '../data/site.js';
 
 const title = 'Travaux TP & terrassement à Thiers | Pradel Élagage';
 const description = 'Travaux TP à Thiers : terrassement, nivellement, défrichage, préparation de terrain, accès et aménagement extérieur avec mini-pelle. Devis gratuit.';
 const phoneHref = `tel:${site.phone.replace(/\s/g, '')}`;
+
+// TODO: à valider par le client — réponses indicatives à faire relire.
+const faq = [
+  {
+    q: 'Quels travaux de terrassement réalisez-vous ?',
+    a: "Décaissement, nivellement, défrichage, création d'accès, préparation de terrain avant construction ou aménagement (terrasse, cour, stationnement), drainage et évacuation des matériaux — essentiellement à la mini-pelle pour limiter l'emprise du chantier.",
+  },
+  {
+    q: 'La mini-pelle peut-elle passer dans mon jardin ?',
+    a: "C'est précisément son avantage : compacte, elle accède aux espaces étroits et travaille près des bâtiments sans tout bouleverser. La faisabilité exacte est confirmée lors de la visite technique (largeur des accès, pente, nature du sol).",
+  },
+  {
+    q: 'Intervenez-vous pour les petits chantiers ?',
+    a: "Oui : les prestations s'adaptent à la taille du projet, du simple nivellement d'une plateforme à la préparation complète d'un terrain. Décrivez votre besoin — la visite et le devis sont gratuits.",
+  },
+  {
+    q: 'Que devient la terre et les végétaux extraits ?',
+    a: "Selon le chantier, les matériaux sont réutilisés sur place (remblaiement, nivellement) ou chargés et évacués proprement. Cela fait l'objet d'une ligne du devis.",
+  },
+];
 const assurances = [
   { value: 'Local', label: 'autour de Thiers' },
   { value: 'Précis', label: 'travail à la mini-pelle' },
@@ -27,6 +50,7 @@ const steps = [
 ---
 
 <MainLayout title={title} description={description}>
+  <Breadcrumb items={[{ label: 'Travaux TP' }]} />
   <section class="tp-hero">
     <img src="/img/pexels-timothy-huliselan-205951426-20609454.jpg" alt="Mini-pelle pour travaux de terrassement à Thiers" fetchpriority="high" />
     <div class="tp-hero-overlay"></div>
@@ -78,6 +102,15 @@ const steps = [
     <div><p class="section-kicker">Intervention locale</p><h2>Travaux TP dans la montagne Thiernoise</h2><p>Basé à Thiers, Pradel Élagage intervient également à Saint-Rémy-sur-Durolle, Courpière, Celles-sur-Durolle, Chabreloche, La Monnerie-le-Montel, Vollore-Ville, Puy-Guillaume, Noirétable et dans les communes voisines du Puy-de-Dôme et du Forez.</p><p>La faisabilité dépend des accès, de la pente, de la nature du sol et du volume de matériaux à déplacer. Une visite permet de définir une solution réaliste et un devis adapté.</p></div>
     <img src="/svg/mini-pelle.svg" alt="" aria-hidden="true" />
   </section>
+
+  <SeoFaq items={faq} />
+  <SeeAlso links={[
+    { href: '/zones/', label: 'zones d’intervention' },
+    { href: '/realisations/', label: 'réalisations' },
+    { href: '/elagage-thiers-forez/', label: 'élagage et abattage' },
+    { href: '/bois-de-chauffage-thiers/', label: 'bois de chauffage' },
+    { href: '/contact/', label: 'contact et devis gratuit' },
+  ]} />
 
   <section class="final-cta">
     <div><p class="section-kicker">Préparons votre terrain</p><h2>Un projet de terrassement à Thiers ?</h2><p>Expliquez votre besoin et convenons d’une visite pour évaluer les accès, les volumes et les contraintes du chantier.</p></div>

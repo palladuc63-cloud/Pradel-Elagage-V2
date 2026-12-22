@@ -270,8 +270,22 @@ const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${site
     observer.observe(trees);
   }
 
+  // La carte Leaflet (lib + tuiles OSM) n'est chargée qu'à l'approche du
+  // viewport — allège le chargement initial de la page.
+  let mapObserver = null;
   function initializeMapSection() {
-    initializeOpenStreetMap();
+    const mapElement = document.getElementById('openstreet-map');
+    if (mapElement instanceof HTMLElement && mapElement.dataset.loaded !== 'true') {
+      mapObserver?.disconnect();
+      mapObserver = new IntersectionObserver(([entry]) => {
+        if (!entry?.isIntersecting) return;
+        mapObserver.disconnect();
+        initializeOpenStreetMap();
+      }, { rootMargin: '300px' });
+      mapObserver.observe(mapElement);
+    } else {
+      initializeOpenStreetMap();
+    }
     initializeMapTrees();
   }
 

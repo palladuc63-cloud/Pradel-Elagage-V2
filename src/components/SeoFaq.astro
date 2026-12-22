@@ -1,0 +1,77 @@
+---
+// Section FAQ visible + JSON-LD FAQPage associé (même contenu — exigence
+// des guidelines : le marquage doit refléter le contenu affiché).
+// items : [{ q, a }]
+interface FaqItem { q: string; a: string }
+const { items = [], title = 'Questions fréquentes' } = Astro.props as { items: FaqItem[]; title?: string };
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<section class="seo-faq" aria-label={title}>
+  <div class="seo-faq-inner">
+    <h2>{title}</h2>
+    <div class="seo-faq-list">
+      {items.map((f) => (
+        <details class="seo-faq-item">
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+<style>
+  .seo-faq {
+    padding: 4rem max(4vw, 1.5rem) 5rem;
+  }
+  .seo-faq-inner {
+    width: min(880px, 92vw);
+    margin: 0 auto;
+  }
+  .seo-faq h2 {
+    color: var(--colorVar3);
+    font-size: clamp(2.2rem, 3.5vw, 3.4rem);
+    line-height: 1;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  .seo-faq-item {
+    border: 1px solid rgba(57, 136, 123, 0.16);
+    border-radius: 16px;
+    background: #fff;
+    margin-bottom: 0.8rem;
+    overflow: hidden;
+  }
+  .seo-faq-item summary {
+    cursor: pointer;
+    padding: 1.1rem 1.3rem;
+    color: var(--colorVar3);
+    font-weight: 700;
+    list-style: none;
+  }
+  .seo-faq-item summary::-webkit-details-marker { display: none; }
+  .seo-faq-item summary::after {
+    content: '+';
+    float: right;
+    color: var(--colorVar2);
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+  .seo-faq-item[open] summary::after { content: '−'; }
+  .seo-faq-item p {
+    margin: 0;
+    padding: 0 1.3rem 1.2rem;
+    color: #465658;
+    line-height: 1.7;
+  }
+</style>

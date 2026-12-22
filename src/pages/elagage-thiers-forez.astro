@@ -7,7 +7,7 @@ import SeeAlso from '../components/SeeAlso.astro';
 import { site } from '../data/site.js';
 
 const title = 'Élagage & abattage à Thiers | Pradel Élagage';
-const description = 'Élagueur à Thiers depuis 15 ans : élagage raisonné, taille, abattage sécurisé et démontage près des lignes. Devis gratuit (63).';
+const description = 'Élagueur à Thiers depuis 15 ans : élagage, abattage, débroussaillage, broyage de branches et dessouchage. Devis gratuit (63).';
 const phoneHref = `tel:${site.phone.replace(/\s/g, '')}`;
 
 // TODO: à valider par le client — réponses indicatives à faire relire.
@@ -31,6 +31,10 @@ const faq = [
   {
     q: 'Que faites-vous des branches et du bois coupés ?',
     a: "Les branches sont broyées ou évacuées par camion-benne, et le bois peut être valorisé en bois de chauffage si vous souhaitez le conserver. Le chantier est toujours laissé propre.",
+  },
+  {
+    q: 'Faites-vous le débroussaillage et le dessouchage ?',
+    a: "Oui : défrichage des terrains envahis, fauchage au gyrobroyeur pour les grandes surfaces, broyage des branches sur place et petit dessouchage après abattage — pour remettre un terrain en état de bout en bout.",
   },
 ];
 
@@ -77,6 +81,30 @@ const services = [
     alt: 'Matériel professionnel de Pradel Élagage',
     title: 'Matériel et évacuation',
     text: 'Nacelle, camion-benne, tracteur et remorque forestière permettent d’accéder aux chantiers complexes et d’évacuer proprement les branches et déchets de coupe.',
+  },
+  {
+    image: '/img/bois-grapin.jpg',
+    alt: 'Grappin chargeant les végétaux lors d’un défrichage',
+    title: 'Défrichage',
+    text: 'Remise en valeur des terrains envahis : coupe et évacuation des taillis, ronces, jeunes arbres et sous-bois pour retrouver un terrain propre.',
+  },
+  {
+    image: '/img/gyrobroyeur.jpg',
+    alt: 'Gyrobroyeur pour le fauchage des friches et grandes surfaces',
+    title: 'Gyrobroyage',
+    text: 'Fauchage mécanisé des friches, prairies, talus et grandes surfaces au gyrobroyeur, pour un terrain dégagé rapidement et proprement.',
+  },
+  {
+    image: '/img/broyage-branches.jpg',
+    alt: 'Broyeur de branches réduisant les déchets d’élagage en plaquettes',
+    title: 'Broyage de branches',
+    text: 'Les branches et déchets d’élagage sont broyés sur place au broyeur de branches : volume réduit, plaquettes réutilisables en paillage ou évacuées.',
+  },
+  {
+    image: '/img/dessouchage.jpg',
+    alt: 'Rognage d’une souche après abattage',
+    title: 'Petit dessouchage',
+    text: 'Retrait des souches après abattage par rognage ou extraction, pour un terrain prêt à être réaménagé ou replanté.',
   },
 ];
 
@@ -165,6 +193,8 @@ const assurances = [
       <p>Basé à Lombard, à deux pas du centre de Thiers — la capitale de la coutellerie — j’interviens dans un rayon d’environ 50 km : Saint-Rémy-sur-Durolle, Courpière, Puy-Guillaume, Noirétable, Vollore-Ville, Celles-sur-Durolle, Chabreloche, Viscomtat, La Monnerie-le-Montel et les communes voisines du Puy-de-Dôme et du Forez.</p>
       <p>Vous avez un doute sur la sécurité d’un arbre, des branches proches d’une toiture ou un chantier difficile d’accès ? Une visite permet d’évaluer la solution la plus sûre.</p>
     </div>
+    {/* TODO: à valider par le client — remplacer par des photos réelles du matériel de l'entreprise (crédits requis tant que les images CC BY-SA sont utilisées). */}
+    <p class="service-credits"><small>Photos : « Broyage de jeunes branches » © arpent nourricier (CC BY-SA), « Reach flail mower » © Wikimedia Commons (CC BY-SA).</small></p>
   </section>
 
   <SeoFaq items={faq} />
@@ -487,6 +517,13 @@ const assurances = [
 
   .service-card-copy {
     padding: 1.6rem 1.7rem 2rem;
+  }
+
+  .service-credits {
+    margin-top: 1rem;
+    text-align: center;
+    color: var(--gray, #6b7a75);
+    font-size: 0.75rem;
   }
 
   .service-card-copy h3 {

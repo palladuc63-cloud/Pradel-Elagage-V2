@@ -6,26 +6,30 @@ import SeeAlso from '../components/SeeAlso.astro';
 import { site } from '../data/site.js';
 
 const title = 'Travaux TP & terrassement à Thiers | Pradel Élagage';
-const description = 'Travaux TP à Thiers : terrassement, nivellement, défrichage, préparation de terrain, accès et aménagement extérieur avec mini-pelle. Devis gratuit.';
+const description = "Travaux TP à Thiers : petit terrassement, création d'accès, nettoyage de terrain et petite démolition à la mini-pelle de 3 tonnes. Devis gratuit.";
 const phoneHref = `tel:${site.phone.replace(/\s/g, '')}`;
 
 // TODO: à valider par le client — réponses indicatives à faire relire.
 const faq = [
   {
     q: 'Quels travaux de terrassement réalisez-vous ?',
-    a: "Décaissement, nivellement, défrichage, création d'accès, préparation de terrain avant construction ou aménagement (terrasse, cour, stationnement), drainage et évacuation des matériaux — essentiellement à la mini-pelle pour limiter l'emprise du chantier.",
+    a: "Petits travaux de terrassement (décaissement, préparation de terrain avant construction ou aménagement), création d'accès, nettoyage de terrain, petite démolition et évacuation des matériaux — à la mini-pelle de 3 tonnes équipée d'un grappin.",
   },
   {
     q: 'La mini-pelle peut-elle passer dans mon jardin ?',
-    a: "C'est précisément son avantage : compacte, elle accède aux espaces étroits et travaille près des bâtiments sans tout bouleverser. La faisabilité exacte est confirmée lors de la visite technique (largeur des accès, pente, nature du sol).",
+    a: "C'est précisément son avantage : compacte (3 tonnes), elle accède aux espaces étroits et travaille près des bâtiments sans tout bouleverser. La faisabilité exacte est confirmée lors de la visite technique (largeur des accès, pente, nature du sol).",
+  },
+  {
+    q: 'Réalisez-vous de la petite démolition ?',
+    a: "Oui, pour les petits ouvrages : cabanons, murets, dallages, annexes ou dépendances à déposer. La démolition est réalisée à la mini-pelle et les gravats peuvent être chargés et évacués dans la même intervention.",
   },
   {
     q: 'Intervenez-vous pour les petits chantiers ?',
-    a: "Oui : les prestations s'adaptent à la taille du projet, du simple nivellement d'une plateforme à la préparation complète d'un terrain. Décrivez votre besoin — la visite et le devis sont gratuits.",
+    a: "Oui : les prestations s'adaptent à la taille du projet, du simple décaissement d'une plateforme à la préparation complète d'un terrain. Décrivez votre besoin — la visite et le devis sont gratuits.",
   },
   {
     q: 'Que devient la terre et les végétaux extraits ?',
-    a: "Selon le chantier, les matériaux sont réutilisés sur place (remblaiement, nivellement) ou chargés et évacués proprement. Cela fait l'objet d'une ligne du devis.",
+    a: "Selon le chantier, les matériaux sont réutilisés sur place (remblaiement) ou chargés et évacués proprement. Cela fait l'objet d'une ligne du devis.",
   },
 ];
 const assurances = [
@@ -35,11 +39,11 @@ const assurances = [
   { value: 'Gratuit', label: 'devis sur place' },
 ];
 const services = [
-  { icon: '↧', title: 'Terrassement', text: 'Décaissement, excavation et préparation du sol avant vos travaux de construction ou d’aménagement extérieur.' },
-  { icon: '⌁', title: 'Nivellement', text: 'Mise à niveau et réglage du terrain pour obtenir une surface propre, régulière et adaptée à votre projet.' },
-  { icon: '♧', title: 'Défrichage', text: 'Nettoyage des terrains envahis, retrait des végétaux gênants et préparation des zones à remettre en valeur.' },
+  { icon: '↧', title: 'Petits travaux de terrassement', text: 'Décaissement, excavation et préparation du sol avant vos travaux de construction ou d’aménagement extérieur.' },
+  { icon: '⌂', title: 'Petite démolition', text: 'Démolition de petits ouvrages : cabanons, murets, dallages, annexes et dépendances à déposer proprement.' },
   { icon: '⇢', title: 'Création d’accès', text: 'Préparation de chemins, passages et accès de chantier pour faciliter la circulation sur votre propriété.' },
-  { icon: '⌂', title: 'Aménagement extérieur', text: 'Préparation des espaces destinés aux cours, terrasses, jardins, stationnements et autres installations.' },
+  { icon: '♧', title: 'Nettoyage de terrain', text: 'Remise en état des terrains : évacuation des végétaux, encombrants et débris pour retrouver un espace propre.' },
+  { icon: '⚙', title: 'Mini-pelle 3 t + grappin', text: 'Chargement, tri, arrachage et manutention précise grâce à une mini-pelle de 3 tonnes équipée d’un grappin.' },
   { icon: '♻', title: 'Évacuation', text: 'Chargement et évacuation propre des matériaux, terres ou déchets végétaux issus de l’intervention.' },
 ];
 const steps = [
@@ -55,7 +59,7 @@ const steps = [
     <img src="/img/pexels-timothy-huliselan-205951426-20609454.jpg" alt="Mini-pelle pour travaux de terrassement à Thiers" fetchpriority="high" />
     <div class="tp-hero-overlay"></div>
     <div class="tp-hero-content">
-      <p class="eyebrow">Terrassement & aménagement à Thiers</p>
+      <p class="eyebrow">Terrassement & mini-pelle à Thiers</p>
       <h1>Travaux<br />TP</h1>
       <p class="hero-lead">Une intervention précise à la mini-pelle pour préparer, nettoyer et transformer votre terrain dans la montagne Thiernoise et le Forez.</p>
       <div class="hero-actions"><a class="primary-action" href="/contact/">Demander un devis</a><a class="secondary-action" href={phoneHref}>Appeler le {site.phone}</a></div>
@@ -74,10 +78,10 @@ const steps = [
     </div>
     <div class="machine-copy">
       <p class="section-kicker">Du matériel adapté</p>
-      <h2>La précision d’une mini-pelle sur votre terrain</h2>
-      <p>Compacte et maniable, la mini-pelle permet d’intervenir avec précision dans les jardins, les accès étroits et les espaces proches des bâtiments. Elle limite l’emprise du chantier tout en apportant la puissance nécessaire aux opérations de terrassement et de préparation.</p>
+      <h2>La précision d’une mini-pelle de 3 tonnes sur votre terrain</h2>
+      <p>Compacte et maniable, notre mini-pelle de 3 tonnes équipée d’un grappin permet d’intervenir avec précision dans les jardins, les accès étroits et les espaces proches des bâtiments. Elle limite l’emprise du chantier tout en apportant la puissance nécessaire au terrassement, au chargement et à la démolition légère.</p>
       <p>Chaque intervention commence par l’analyse du terrain, des accès et du résultat attendu. Cette préparation permet de travailler efficacement et de préserver autant que possible les zones qui ne sont pas concernées par les travaux.</p>
-      <ul><li>Accès aux espaces contraints</li><li>Travail précis près des constructions</li><li>Chantier organisé et finitions soignées</li></ul>
+      <ul><li>Accès aux espaces contraints</li><li>Travail précis près des constructions</li><li>Grappin pour le chargement et la manutention</li><li>Chantier organisé et finitions soignées</li></ul>
     </div>
   </section>
 

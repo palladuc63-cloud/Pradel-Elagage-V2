@@ -17,36 +17,46 @@ const jsonLd = {
 };
 ---
 
-<nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
-  {crumbs.map((c, i) => (
-    <>
-      {i > 0 && <span class="seo-breadcrumb-sep" aria-hidden="true">/</span>}
-      {c.href && i < crumbs.length - 1
-        ? <a href={c.href}>{c.label}</a>
-        : <span aria-current="page">{c.label}</span>}
-    </>
-  ))}
-</nav>
+<div class="seo-breadcrumb-strip">
+  <nav class="seo-breadcrumb" aria-label="Fil d'Ariane">
+    {crumbs.map((c, i) => (
+      <>
+        {i > 0 && <span class="seo-breadcrumb-sep" aria-hidden="true">›</span>}
+        {c.href && i < crumbs.length - 1
+          ? <a href={c.href}>{c.label}</a>
+          : <span aria-current="page">{c.label}</span>}
+      </>
+    ))}
+  </nav>
+</div>
 <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
 <style>
+  .seo-breadcrumb-strip {
+    background: var(--signal-soft, #d9ebe8);
+    border-bottom: 1px solid rgba(29, 52, 58, 0.08);
+  }
   .seo-breadcrumb {
-    position: relative;
-    z-index: 3;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    align-items: center;
+    gap: 0.55rem;
     width: min(1240px, 92vw);
     margin: 0 auto;
-    padding: 0.9rem 0 0.4rem;
-    color: #5b6b6e;
-    font-size: 0.8rem;
+    padding: 0.65rem 0;
+    color: var(--basalt, #1d343a);
+    font-size: 0.82rem;
     font-weight: 600;
+    letter-spacing: 0.01em;
   }
   .seo-breadcrumb a {
-    color: var(--colorVar2);
+    color: var(--signal-dark, #2c6b61);
     text-decoration: none;
   }
   .seo-breadcrumb a:hover { text-decoration: underline; }
-  .seo-breadcrumb-sep { color: #a9b8b5; }
+  .seo-breadcrumb-sep {
+    color: var(--signal, #39887b);
+    font-size: 1.05em;
+    line-height: 1;
+  }
 </style>

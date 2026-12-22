@@ -149,7 +149,7 @@ const jsonLd = {
         };
         try { new PerformanceObserver((l) => { const e = l.getEntries().pop(); e && send('lcp', e.startTime); }).observe({ type: 'largest-contentful-paint', buffered: true }); } catch {}
         try { let cls = 0, sent = false; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) cls += e.value; if (!sent) { sent = true; send('cls', cls * 1000); } }).observe({ type: 'layout-shift', buffered: true }); } catch {}
-        try { new PerformanceObserver((l) => { const e = l.getEntries().pop(); e && send('fid', e.processingStart - e.startTime); }).observe({ type: 'first-input', buffered: true }); } catch {}
+        try { let inp = 0, sent = false; new PerformanceObserver((l) => { for (const e of l.getEntries()) inp = Math.max(inp, e.duration); if (!sent) { sent = true; send('inp', inp); } }).observe({ type: 'event', buffered: true, durationThreshold: 16 }); } catch {}
         addEventListener('load', () => { const nav = performance.getEntriesByType('navigation')[0]; nav && send('ttfb', nav.responseStart); });
       })();
     </script>

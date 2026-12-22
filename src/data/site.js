@@ -24,15 +24,11 @@ export const site = {
     lat: 45.86693676923829,
     lng: 3.5824949075896733,
   },
-  social: {
-    facebook: 'https://www.facebook.com/',
-    linkedin: 'https://www.linkedin.com/',
-  },
 };
 
 export const navLinks = [
   { href: '/', label: 'Accueil', class: 'page-accueil', icon: 'IconeAccueil.png' },
-  { href: '/elagage-thiers-forez/', label: 'Elagage', class: 'page-elagage', icon: 'IconeElagage.png' },
+  { href: '/elagage-thiers-forez/', label: 'Élagage', class: 'page-elagage', icon: 'IconeElagage.png' },
   { href: '/bois-de-chauffage-thiers/', label: 'Bois', class: 'page-bois', icon: 'IconeBois.png' },
   { href: '/travaux-tp/', label: 'Travaux TP', class: 'page-tp', icon: 'un-camion.webp' },
   { href: '/contact/', label: 'Contact', class: 'page-contact', icon: 'IconeContact.png' },
